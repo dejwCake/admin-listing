@@ -16,6 +16,8 @@ use Illuminate\Support\Str;
 
 final class ListingService implements Listing
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     private Builder $query;
 
     private int $currentPage;
@@ -234,7 +236,7 @@ final class ListingService implements Listing
             return;
         }
 
-        $search = trim((string) $this->search);
+        $search = trim((string) $this->search, self::TRIMMED_CHARACTERS);
         if ($search === '') {
             return;
         }

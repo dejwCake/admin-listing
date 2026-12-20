@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 
 final readonly class ListingQueryBuilder
 {
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     /**
      * @param array<string> $columns
      * @param array<string>|null $searchIn
@@ -41,6 +43,6 @@ final readonly class ListingQueryBuilder
             return $default;
         }
 
-        return OrderDirection::tryFrom(strtolower(trim($orderDirection))) ?? $default;
+        return OrderDirection::tryFrom(strtolower(trim($orderDirection, self::TRIMMED_CHARACTERS))) ?? $default;
     }
 }
